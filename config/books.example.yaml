@@ -1,0 +1,23 @@
+# Book definitions. Values are PLACEHOLDERS; the paper's books are published only as anonymised daily P&L (results/).
+# A book is the sum of its legs: every side x every window, one unit each, weighted by the day rules when rules: true.
+windows:                  # window name -> entry minutes (minutes after 09:30 ET)
+  w1: [4, 9]
+  w2: [52, 61]
+  w3: [170, 182]
+books:
+  EXAMPLE-A:
+    root: QQQ             # QQQ | SPY | NDXP | SPXW | NQ (see zdte.liquidity.VENUES)
+    sides: [put, call]
+    windows: [w1, w2]
+    target_delta: 0.0     # |delta| of the short strike at entry
+    stop_multiple: 0.0    # buy back when the sane ask reaches k x credit
+    wing: {type: none}    # none | points | percent | delta | price, with value:
+    rules: true
+  EXAMPLE-B:
+    root: NDXP
+    sides: [put]
+    windows: [w3]
+    target_delta: 0.0
+    stop_multiple: 0.0
+    wing: {type: points, value: 0.0}
+    rules: false

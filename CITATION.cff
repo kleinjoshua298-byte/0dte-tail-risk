@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Containing 0DTE Tail Risk: results package and reproduction code"
+type: software
+version: "1.0.0"
+license: MIT
+authors:
+  - family-names: Klein
+    given-names: Joshua
+preferred-citation:
+  type: article
+  title: "Containing 0DTE Tail Risk: Stop-Managed Selling of Far Out-of-the-Money Options"
+  authors:
+    - family-names: Klein
+      given-names: Joshua
+  year: 2026
+  status: preprint
+  doi: 10.5281/zenodo.24942066
+  notes: "Working paper"

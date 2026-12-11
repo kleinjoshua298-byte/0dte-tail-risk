@@ -1,0 +1,11 @@
+pool,structure,product,unit,candidates,history_first,history_last,history_sessions,forward_candidates,forward_sessions
+naked_QQQ,naked short,QQQ ETF options,USD per contract,441,2023-06-20,2026-09-18,816,441,54
+naked_SPY,naked short,SPY ETF options,USD per contract,441,2023-06-20,2026-09-18,805,441,54
+naked_NDX,naked short,Nasdaq-100 index options (NDXP),USD per contract,441,2023-06-20,2026-09-18,794,441,54
+naked_SPX,naked short,S&P 500 index options (SPXW),USD per contract,441,2025-02-25,2026-09-18,384,441,54
+naked_NQ,naked short,Nasdaq-100 futures options (NQ),USD per NDX-equivalent (5 NQ options),450,2023-06-20,2026-09-18,814,450,54
+spread_QQQ,credit spread,QQQ ETF options,USD per contract,1080,2023-06-20,2026-09-18,816,1080,54
+spread_SPY,credit spread,SPY ETF options,USD per contract,1080,2023-06-20,2026-09-18,805,0,0
+spread_NDX,credit spread,Nasdaq-100 index options (NDXP),USD per contract,1080,2023-06-20,2026-09-18,794,0,0
+spread_SPX,credit spread,S&P 500 index options (SPXW),USD per contract,1080,2025-02-25,2026-09-18,384,0,0
+spread_NQ,credit spread,Nasdaq-100 futures options (NQ),USD per NDX-equivalent (5 NQ options),1080,2023-06-20,2026-09-18,814,0,0

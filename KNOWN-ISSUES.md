@@ -1,0 +1,19 @@
+# Known issues
+
+Documented caveats in the paper's data and in this package. Section numbers refer to the paper.
+
+## Differences between this package and the paper
+
+- **Figure 3 and the §8 NDX drawdown table.** They were built with a second implementation of the day rules, which sizes the NDX books slightly differently on about two thirds of sessions. Rebuilt from the published NDX pool, Sharpe ratios agree within 0.07, but worst drawdowns are up to 40 % shallower (NDX-N10: about −$35k here, about −$50k in the paper). The published pool is the series behind the paper's top-10 statistics, which `reproduce/headline.py` matches.
+- **Figure 4, QQQ reference curves.** The paper ranks 20 QQQ strategies that lie outside the 441-strategy grid (seven of them in its top 20). This package ranks the grid only, so its grey QQQ curves differ. The hand-picked curves and the NQ, NDX and SPY reference curves agree.
+- **FOMC calendar.** The paper's series used an FOMC list that omits 2026-10-28, so in `results/pools/naked_NQ.forward.csv.gz` that session trades every window. `config/fomc_dates.csv` has the full calendar; drop that date to reproduce the published forward.
+- **§15 stress test, entry minutes.** The two afternoon entry minutes are withheld like every other entry time, and `config/stress.example.yaml` uses placeholders. `reproduce/stress_test.py` therefore reproduces the method, not the paper's §15 numbers. With the paper's minutes it reproduces them exactly: the same 1,478 QQQ and 2,386 SPY sessions, every stop count, the calibrated k (1.28 / 1.41), the era multiples, the breakeven table, and Figures 12-13.
+- **§15 implied-vol solver.** Where the archive's prior-close IV is a placeholder, it is recomputed from the straddle mid. This package uses scipy's `brentq`; the paper used a solver with a 10⁻⁶ tolerance. Continuous values differ by at most 3·10⁻⁵ on those sessions; no stop, bucket or era changes.
+- **§15 NQ era bootstrap** (end of §15) is not included: it needs leg-level book data, which is not published.
+
+## Caveats in the underlying data
+
+- **NQ settlement on out-of-range days.** The NQ option quotes cover strikes within ±3 % of the day's open. Legs that survive to the close are settled on a put-call-parity price from those quotes. When the index moves outside that range (2024-12-18, 2025-04-07, 2025-04-09, 2025-04-10) the parity price comes from stale deep strikes and can be far from the futures price (by over 1,000 points at the 2025-04-09 close). On early-close sessions the parity price is also stale after the options stop quoting. Because stops close most threatened legs before the close, the effect on the published series is small, and the day rules skip 2025-04-09 for the named books.
+- **Early-close sessions.** The option markets stop quoting at about 13:15 ET, so the entry after the close (pm2) is not traded (§4). The QQQ credit-spread list in §8 was frozen before this correction; re-picked after it, the top 10 of the family holds a holdout Sharpe of 4.3 rather than 4.5.
+- **Stops need a valid two-sided quote.** A stop that triggers while the book has no valid quote waits for one. On 2025-04-09, in a run without the day rules, one NDX short call's stop filled at 661.9 after six minutes without a valid quote, where a resting order could have filled near 58.5 (§17). On 2025-10-10 NQ's 0DTE puts had no offer for three minutes and the stop filled at 94 points against 11 on NDX.
+- **Fill timing.** Fills are estimated from one-minute NBBO bars as the median quote over a two-minute window. Pricing every fill at the worst quote in that window instead keeps 40 % of the QQQ spread books' daily P&L (almost none in the holdout) and 47 % / 55 % for the NDX and NQ naked top 10 (§7). The one-minute bars carry no queue or partial-fill model.

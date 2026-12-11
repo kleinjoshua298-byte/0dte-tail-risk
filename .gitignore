@@ -1,0 +1,12 @@
+config/rules.yaml
+config/books.yaml
+config/paths.yaml
+__pycache__/
+*.pyc
+.pytest_cache/
+config/stress.yaml
+*.bak*
+.pre-*
+private/
+.env
+*.log

@@ -1,0 +1,20 @@
+# Day-rule parameters. Every value below is a PLACEHOLDER: the paper withholds the real minutes, windows, thresholds and weights.
+# Copy to rules.yaml and set your own. Minutes count from 09:30 ET (session minute 0 = the 09:30 print).
+size:
+  minute: 7               # minute of the implied move used for sizing
+  rv_window: 11           # sessions in the trailing realised move
+  rv_min_periods: 5
+  z_window: 70            # sessions in the trailing z-score window
+  z_min_periods: 30
+  slope: 0.3              # multiplier = clip(exp(-slope * z), clip[0], clip[1])
+  clip: [0.6, 1.4]
+  round: 3
+  straddle_to_move: 0.798 # ATM straddle / spot -> one-sigma move (about sqrt(2 / pi))
+tilt:
+  windows:                # window name -> minute at which the move since the open is read
+    w2: 52
+    w3: 170
+  threatened: 0.8         # side the index has moved toward
+  other: 1.2
+fomc:
+  exempt_windows: [w1]    # windows that still trade on FOMC statement days
