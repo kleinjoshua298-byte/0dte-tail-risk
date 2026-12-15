@@ -16,9 +16,11 @@ class FuturesTape:
     def __init__(self, timestamp, price, size, min_prints=1000):
         ts = pd.to_datetime(pd.Series(timestamp), utc=True).dt.tz_convert("America/New_York")
         sec = ((ts.dt.hour - 9) * 3600 + (ts.dt.minute - 30) * 60 + ts.dt.second + ts.dt.microsecond / 1e6).to_numpy()
+        o = np.argsort(sec, kind="stable")  # prints in time order (searches below assume it)
+        sec, price, size = sec[o], np.asarray(price, float)[o], np.asarray(size, float)[o]
         keep = (sec >= -60) & (sec <= MINUTES * 60 + 60)
-        self.sec, self.px = sec[keep], np.asarray(price, float)[keep]
-        sz = np.asarray(size, float)[keep]
+        self.sec, self.px = sec[keep], price[keep]
+        sz = size[keep]
         self.ok = len(self.sec) > min_prints
         if self.ok:
             self.cs = np.concatenate([[0.0], np.cumsum(sz)])

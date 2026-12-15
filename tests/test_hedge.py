@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from conftest import NMIN, T_DAY, bs
+from conftest import NMIN, bs
 from zdte import hedge as H
 from zdte import pricing as PR
 
@@ -11,6 +11,17 @@ def make_tape(price=lambda s: 20000.0 + 0 * s, step=1.0, size=2.0):
     sec = np.arange(-30, NMIN * 60 + 30, step)
     ts = pd.Timestamp("2025-03-14 09:30", tz="America/New_York") + pd.to_timedelta(sec, unit="s")
     return H.FuturesTape(ts, price(sec), np.full(len(sec), size))
+
+
+def test_tape_order_does_not_matter():
+    sec = np.arange(-30, NMIN * 60 + 30, 1.0)
+    ts = pd.Timestamp("2025-03-14 09:30", tz="America/New_York") + pd.to_timedelta(sec, unit="s")
+    px = 100.0 + sec / 60.0
+    a = H.FuturesTape(ts, px, np.full(len(sec), 2.0))
+    o = np.random.default_rng(5).permutation(len(sec))
+    b = H.FuturesTape(ts[o], px[o], np.full(len(sec), 2.0))
+    np.testing.assert_array_equal(a.last, b.last)
+    assert a.fill(17, 3.0) == b.fill(17, 3.0)
 
 
 def test_tape_last_and_fill():

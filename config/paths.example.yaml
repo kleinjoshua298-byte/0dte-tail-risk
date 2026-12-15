@@ -1,2 +1,2 @@
-DATA_ROOT: ./data_local   # one-minute quotes, tapes, futures prints, entries / days tables
+DATA_ROOT: ./data_local   # relative paths are relative to the repository root; one-minute quotes, tapes, futures prints, entries / days tables
 OUT_ROOT: ./out

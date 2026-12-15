@@ -100,7 +100,11 @@ def main():
                  ok=abs(float(got[k]) - v["value"]) <= v["tol"]) for k, v in E.items() if k in got]
     C = pd.DataFrame(rows)
     print("Against the paper\n", C.to_string(index=False))
-    print(f"\n{int(C.ok.sum())} / {len(C)} within tolerance")
+    missing = [k for k in E if k not in got]
+    if missing:
+        print("\nNot computed:", ", ".join(missing))
+    print(f"\n{int(C.ok.sum())} / {len(E)} within tolerance")
+    sys.exit(0 if C.ok.all() and not missing else 1)
 
 
 if __name__ == "__main__":

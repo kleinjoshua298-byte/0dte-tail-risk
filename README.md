@@ -30,13 +30,7 @@ python figures/make_all.py
 python -m pytest tests
 ```
 
-The §15 stress test needs two public datasets downloaded first (see [reproduce/DATA.md](reproduce/DATA.md)):
-
-```
-python reproduce/stress_test.py
-```
-
-The script runs in a few minutes; the 12,870-split CSCV and the 2,000-draw bootstrap take most of the time. It prints:
+`headline.py` runs in a few minutes; the 12,870-split CSCV and the 2,000-draw bootstrap take most of the time. It prints:
 
 1. For each pool, the top 10 strategies by training Sharpe ratio (training period ends 2025-06-30): their median training, holdout and full-sample Sharpe ratios. Where a forward test exists, also their median forward Sharpe ratio, the number of them profitable on the 54 forward sessions, and their median daily P&L in each period.
 2. For the 450-strategy NQ naked pool:
@@ -52,6 +46,16 @@ The script runs in a few minutes; the 12,870-split CSCV and the 2,000-draw boots
    - The mean-return PBO is 0.067 against the paper's 0.068, because the published P&L is rounded to cents.
 
 Sharpe ratios are annualised as mean / standard deviation × √252, on daily P&L.
+
+### Historical stress test (§15)
+
+It needs two public datasets downloaded first (see [reproduce/DATA.md](reproduce/DATA.md)) and two config files:
+
+```
+cp config/paths.example.yaml config/paths.yaml     # set DATA_ROOT to where the downloads are
+cp config/stress.example.yaml config/stress.yaml   # entry minutes are placeholders
+python reproduce/stress_test.py
+```
 
 ## Requirements
 

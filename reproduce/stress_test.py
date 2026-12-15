@@ -69,10 +69,12 @@ def main():
     ap.add_argument("--paths", default=os.path.join(ROOT, "config", "paths.yaml"))
     a = ap.parse_args()
     cfg = load_config(a.config); paths = load_config(a.paths); s = cfg["stress"]
-    out = os.path.join(paths.get("OUT_ROOT", "out"), "stress"); os.makedirs(out, exist_ok=True)
+    here = lambda p: p if os.path.isabs(p) else os.path.join(ROOT, p)   # noqa: E731  relative paths are relative to the repository
+    data_root = here(paths["DATA_ROOT"])
+    out = os.path.join(here(paths.get("OUT_ROOT", "out")), "stress"); os.makedirs(out, exist_ok=True)
     days, summ = {}, {}
     for tk, tcfg in cfg["tickers"].items():
-        D, q, S = build_days(tk, tcfg, cfg, paths["DATA_ROOT"])
+        D, q, S = build_days(tk, tcfg, cfg, data_root)
         days[tk], summ[tk] = D, S
         D.to_parquet(os.path.join(out, f"days_{tk}.parquet")); S.to_csv(os.path.join(out, f"summary_{tk}.csv"), index=False)
         print(f"{tk}: {len(D)} sessions, IV/RV cuts {np.round(q, 2)}")
@@ -94,7 +96,7 @@ def main():
         B[lab] = B.stop_rate * m
     B["q4_headroom"] = B.breakeven / B["SPY 2008 Q4"]
     B.to_csv(os.path.join(out, "table_breakeven.csv"), index=False)
-    print("calibrated k:", {t: round(v, 3) for t, v in kc.items()}, "| multiples:", {t: round(v, 2) for t, v in mult.items()})
+    print("calibrated k:", {t: round(float(v), 3) for t, v in kc.items()}, "| multiples:", {t: round(float(v), 2) for t, v in mult.items()})
     print(B.round(4).to_string(index=False))
 
     import fig12_13_stress as F

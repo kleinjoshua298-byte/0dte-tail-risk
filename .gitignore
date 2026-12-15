@@ -10,3 +10,5 @@ config/stress.yaml
 private/
 .env
 *.log
+/out/
+/data_local/

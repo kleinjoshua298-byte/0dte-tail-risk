@@ -40,6 +40,10 @@ Notes:
 | `qqq_s_ten_policies.csv.gz` | QQQ-S01…S10 (the §8 QQQ credit-spread books) on the physically settled basis. Columns are `<book>\|<policy>`, with seven assignment policies: `settle` (cash-settled equivalent), `hedge`, `hedge_adverse`, `overnight_close`, `overnight_adverse`, `ah_flat_close`, `ah_flat_adverse` |
 | `qqq_spread_reopt_top10_policies.csv.gz` | The re-optimised QQQ spread top 10 (training-Sharpe top 10 of the 1,080) on the same basis, anonymous ids `r01`…`r10` |
 
+## Stress-test inputs: `stress/`
+
+Two inputs to the §15 stress test that come from the backtest (per-book stop rates and average legs; the median daily P&L of the ten books). See [stress/README.md](stress/README.md).
+
 ## Not included
 
 - Quotes, trades or any other market data. Vendor licences do not allow redistribution; the sources are listed in the paper (§3).

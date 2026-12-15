@@ -1,10 +1,14 @@
 """Figures 12 and 13 (historical stress test). Called by reproduce/stress_test.py, which builds the per-session tables from public data.
 Figure 13, left column, reads results/stress/backtest_daily.csv: date, <TICKER>_pnl (median daily P&L of the ten books, day rules on; 0 on
 skip days) and <TICKER>_oc (open-to-close move)."""
+import sys
+from pathlib import Path
+
 import matplotlib
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter  # noqa: E402
