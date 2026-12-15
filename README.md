@@ -9,7 +9,7 @@ This release contains the daily P&L of every candidate strategy the paper scores
 | Path | What it is |
 |---|---|
 | `results/` | Anonymised daily P&L: ten candidate pools, the named books, the session calendar. See [results/README.md](results/README.md) |
-| `src/zdte/` | Statistics: `stats.py` (Sharpe, PSR, DSR, zero-edge search distribution, simulated DSR, CSCV/PBO), `metrics.py` (the paper's risk-table and heatmap metrics), `data.py` (loaders for `results/`) |
+| `src/zdte/` | Statistics: `stats.py` (Sharpe, PSR, DSR, zero-edge search distribution, simulated DSR, CSCV/PBO), `metrics.py` (the paper's risk-table and heatmap metrics), `score.py` (the five specialised risk ratios and the 1-100 risk score), `data.py` (loaders for `results/`). See [Where each statistic is computed](#where-each-statistic-is-computed) |
 | `src/zdte/` | Engine: `pricing.py` (Black-Scholes, implied vol, put-call-parity spot), `quotes.py` (one-minute quotes to chains, quote-quality masks, trade-tape cleaning), `legs.py` (strike picker, quote and tape stops, naked / physically settled / spread exits, wing pickers, marked curves), `margin.py` (Reg-T, SPAN-style scan, spread requirement, sized capital), `liquidity.py` (depth walk, depleting book, sliced / streamed / jittered entries, stress exits), `hedge.py` (futures tape fills, sticky-strike greeks, hedge weights and P&L, trailing beta). See [src/README.md](src/README.md) |
 | `src/zdte/day_rules.py` | Day rules (implied/realised sizing, morning-move tilt, FOMC exemptions; the skip rule is not included): structure only, every minute, window, threshold and weight read from `config/rules.yaml` |
 | `src/zdte/stress.py`, `reproduce/stress_test.py`, `figures/fig12_13_stress.py` | §15 historical stress test (2008-2025) end to end from public data: prior-close IV, price-path stops, regime / era tables, calibrated stop distance, breakeven table, Figures 12-13. See [reproduce/DATA.md](reproduce/DATA.md) |
@@ -20,6 +20,23 @@ This release contains the daily P&L of every candidate strategy the paper scores
 | `reproduce/expected.json` | The paper's reported values and the tolerance used for each check |
 | `KNOWN-ISSUES.md` | Where this package differs from the paper, and documented caveats in the underlying data |
 | `CITATION.cff` | How to cite |
+
+## Where each statistic is computed
+
+| Paper | Statistic | Code |
+|---|---|---|
+| §6 | Annualised Sharpe ratio (×√252, population standard deviation) | `stats.sharpe` |
+| §6 | Probabilistic Sharpe ratio | `stats.psr` |
+| §6, eq. 4 | Deflated Sharpe ratio; expected maximum of N normals | `stats.dsr`, `stats.expected_max` |
+| §6 | Zero-edge search distribution (best Sharpe of the pool after demeaning); simulated DSR | `stats.null_best_sharpe`, `stats.simulated_dsr` |
+| §6 | CSCV probability of backtest overfitting (16 blocks, 12,870 splits), by Sharpe or mean return | `stats.pbo` |
+| §7-8 | The twelve standard risk fields: STARR, Kappa-3, Kappa-4, tail ratio, gain-to-pain (daily and monthly), Omega, Burke, Martin, rolling Sterling (median and 10th percentile), recovery, Treynor, R². Also annual return, MAR, ES 5 %, maximum drawdown, longest time under water, beta | `metrics.table_metrics` |
+| §8 | The five specialised ratios: Ziemba, Kazemi, Shadow Martin (with the shadow ulcer), Regime DD, TRPER (with the IV skew slope) | `score.ziemba`, `score.kazemi`, `score.shadow_martin` / `score.shadow_ulcer`, `score.regime_dd`, `score.trper` / `score.skew_slope`; all at once: `score.specialised_metrics` |
+| §8 | The 1-100 risk score (return 45 %, efficiency 30 %, safety 25 %) and the train → holdout consistency factor; the train-only score drops that factor | `score.score`, `score.consistency`; field groups `score.RETURN_FIELDS`, `EFFICIENCY_FIELDS`, `RISK_FIELDS` |
+| Figures 4-8 | Heatmap and ranking fields (Sortino, Calmar, ulcer, ES 1 %/5 %, Rachev, months positive, win rate, payoff, streaks, Kelly, ...) | `metrics.pool_metrics` |
+| Figures 5-8 | Published risk scores per naked-pool strategy (full history and train-only) | data: `results/pools/<naked pool>.risk_score.csv` |
+
+The standard fields, the Sharpe-based statistics and PBO can be recomputed from `results/` alone, and `reproduce/headline.py` does so. The five specialised ratios also need inputs this release does not publish: each day's worst intraday mark, the opening implied move, the IV skew slope at the entry minutes, and the per-fill cost. The score is therefore published as data, and `score.score` documents and implements the recipe. The score is a rank across a population of strategies, so the same strategy scores differently in a different population. `score.py` was checked against the paper's private scoring code: identical scores on the 210 strategies of §8 and on every published risk score.
 
 ## Reproduce
 
