@@ -1,5 +1,7 @@
 # Containing 0DTE Tail Risk: results package
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218031.svg)](https://doi.org/10.5281/zenodo.25218031)
+
 Results data and reproduction code for Klein (2026), *Containing 0DTE Tail Risk: Stop-Managed Selling of Far Out-of-the-Money Options*, working paper, [doi.org/10.5281/zenodo.24942066](https://doi.org/10.5281/zenodo.24942066).
 
 This code and data: [doi.org/10.5281/zenodo.25218031](https://doi.org/10.5281/zenodo.25218031) (all versions; v1.0.0 is [10.5281/zenodo.25218032](https://doi.org/10.5281/zenodo.25218032)).
