@@ -14,7 +14,7 @@ This release contains the daily P&L of every candidate strategy the paper scores
 | `src/zdte/day_rules.py` | Day rules (implied/realised sizing, morning-move tilt, FOMC exemptions; the skip rule is not included): structure only, every minute, window, threshold and weight read from `config/rules.yaml` |
 | `src/zdte/stress.py`, `reproduce/stress_test.py`, `figures/fig12_13_stress.py` | §15 historical stress test (2008-2025) end to end from public data: prior-close IV, price-path stops, regime / era tables, calibrated stop distance, breakeven table, Figures 12-13. See [reproduce/DATA.md](reproduce/DATA.md) |
 | `config/` | `rules.example.yaml`, `books.example.yaml`, `stress.example.yaml`, `paths.example.yaml` (placeholder values) and `fomc_dates.csv`. See [config/README.md](config/README.md) |
-| `tests/` | Unit tests of the engine and day rules on synthetic data (`pytest`) |
+| `tests/` | Unit tests of the engine, day rules, risk ratios and score on synthetic data (`pytest`) |
 | `figures/` | One script per paper figure that can be rebuilt from `results/` (Figures 2-8) or from public data (Figures 12-13). See [figures/README.md](figures/README.md) |
 | `reproduce/headline.py` | Recomputes the headline statistics from `results/` and checks them against the paper |
 | `reproduce/expected.json` | The paper's reported values and the tolerance used for each check |
