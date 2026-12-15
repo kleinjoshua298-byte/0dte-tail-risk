@@ -198,5 +198,5 @@ def save(fig, name, tiles=None):
     fig.savefig(OUT / f"{name}.png")
     plt.close(fig)
     if tiles is not None:
-        tiles.to_csv(OUT / f"{name}_tiles.csv", index=False, float_format="%.6g")
+        tiles.to_csv(OUT / f"{name}_tiles.csv", index=False, float_format="%.6g", lineterminator="\n")
     print("wrote", OUT / f"{name}.png")
