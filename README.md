@@ -18,6 +18,7 @@ This release contains the daily P&L of every candidate strategy the paper scores
 | `figures/` | One script per paper figure that can be rebuilt from `results/` (Figures 2-8) or from public data (Figures 12-13). See [figures/README.md](figures/README.md) |
 | `reproduce/headline.py` | Recomputes the headline statistics from `results/` and checks them against the paper |
 | `reproduce/expected.json` | The paper's reported values and the tolerance used for each check |
+| `RISK-RATIOS.md` | Source reference and exact formula of each risk ratio (the twelve standard and five specialised ratios of §7-8) |
 | `KNOWN-ISSUES.md` | Where this package differs from the paper, and documented caveats in the underlying data |
 | `CITATION.cff` | How to cite |
 
@@ -35,6 +36,8 @@ This release contains the daily P&L of every candidate strategy the paper scores
 | §8 | The 1-100 risk score (return 45 %, efficiency 30 %, safety 25 %) and the train → holdout consistency factor; the train-only score drops that factor | `score.score`, `score.consistency`; field groups `score.RETURN_FIELDS`, `EFFICIENCY_FIELDS`, `RISK_FIELDS` |
 | Figures 4-8 | Heatmap and ranking fields (Sortino, Calmar, ulcer, ES 1 %/5 %, Rachev, months positive, win rate, payoff, streaks, Kelly, ...) | `metrics.pool_metrics` |
 | Figures 5-8 | Published risk scores per naked-pool strategy (full history and train-only) | data: `results/pools/<naked pool>.risk_score.csv` |
+
+Sources and formulas of every risk ratio: [RISK-RATIOS.md](RISK-RATIOS.md).
 
 The standard fields, the Sharpe-based statistics and PBO can be recomputed from `results/` alone, and `reproduce/headline.py` does so. The five specialised ratios also need inputs this release does not publish: each day's worst intraday mark, the opening implied move, the IV skew slope at the entry minutes, and the per-fill cost. The score is therefore published as data, and `score.score` documents and implements the recipe. The score is a rank across a population of strategies, so the same strategy scores differently in a different population. `score.py` was checked against the paper's private scoring code: identical scores on the 210 strategies of §8 and on every published risk score.
 
