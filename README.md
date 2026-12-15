@@ -2,6 +2,8 @@
 
 Results data and reproduction code for Klein (2026), *Containing 0DTE Tail Risk: Stop-Managed Selling of Far Out-of-the-Money Options*, working paper, [doi.org/10.5281/zenodo.24942066](https://doi.org/10.5281/zenodo.24942066).
 
+This code and data: [doi.org/10.5281/zenodo.25218031](https://doi.org/10.5281/zenodo.25218031) (all versions; v1.0.0 is [10.5281/zenodo.25218032](https://doi.org/10.5281/zenodo.25218032)).
+
 This release contains the daily P&L of every candidate strategy the paper scores. That is enough to recompute its selection and overfitting statistics without any market data. Strategy parameters (day-rule thresholds, entry times, strike distances) are withheld, as in the paper, so candidates are identified by anonymous column ids.
 
 ## Contents

@@ -4,6 +4,8 @@ title: "Containing 0DTE Tail Risk: results package and reproduction code"
 type: software
 version: "1.0.0"
 license: MIT
+doi: 10.5281/zenodo.25218031
+repository-code: "https://github.com/kleinjoshua298-byte/0dte-tail-risk"
 authors:
   - family-names: Klein
     given-names: Joshua
